@@ -7,15 +7,15 @@ CSS и немного JavaScript, без фреймворков и сборки.
 ## Файлы
 
 ```
-index.html            главная (все разделы на одной странице)
+index.html            главная (все разделы на одной странице, подробности — в окнах)
 privacy.html          Privacy Policy — черновик
 terms.html            Terms of Service — черновик
 404.html              страница «не найдено»
 assets/css/styles.css все стили
-assets/js/main.js     меню, демо в телефоне, фильтр услуг, формы
-assets/img/           логотип, иконки, картинка для соцсетей
+assets/js/main.js     меню, демо в телефоне, окна, формы, тексты про животных и услуги
+assets/img/           фото животных (webp), карта, иконки, картинка для соцсетей
 favicon.svg, site.webmanifest, robots.txt, sitemap.xml
-tools/make-images.py  пересобирает PNG-иконки и og-image.png
+tools/make-images.py  пересобирает PNG-иконки и og-image.jpg
 ```
 
 ## Посмотреть локально
@@ -29,35 +29,36 @@ python -m http.server 8080 --bind 127.0.0.1
 
 ## Формы
 
-Сейчас формы никуда не отправляют данные: они проверяют поля и пишут посетителю,
-что форма ещё не подключена. Чтобы подключить, впишите адреса в начале
-`assets/js/main.js`:
+На сайте три формы: Early Access, Join Faunway for Business и Contact (открывается
+по ссылке Contact). Сейчас они никуда не отправляют данные: проверяют поля и пишут
+посетителю, что форма ещё не подключена. Чтобы подключить, впишите адрес сервиса
+форм в начале `assets/js/main.js`:
 
 ```js
-const FORM_ENDPOINTS = {
-  early: 'https://…',     // Early Access
-  business: 'https://…'   // Join Faunway for Business
-};
+const FORM_ENDPOINT = 'https://…';
 ```
 
-Форма отправляет `POST` с `FormData` и заголовком `Accept: application/json`;
-любой ответ 2xx считается успехом. Так работают, например, Formspree и Basin.
-Поле `company_site` — ловушка для ботов: люди его не видят и не заполняют. Если
-оно заполнено, браузер ничего не отправляет, но показывает обычное «спасибо».
+Все три формы шлют на этот адрес `POST` с `FormData` и заголовком
+`Accept: application/json`; любой ответ 2xx считается успехом. Так работают,
+например, Formspree и Basin. Какая это форма, видно по полю `kind`:
+`owner`, `business` или `contact`.
 
-Поля Early Access: `email`, `animals` (несколько значений).
-Поля для бизнеса: `name`, `email`, `business_name`, `business_type`, `location`,
-`website`, `animals`, `message`.
+Поля: Early Access — `email`; бизнес — `company`, `email`, `category`;
+Contact — `email`, `topic`, `message`. Поле `website_confirm` — ловушка для ботов:
+люди его не видят. Если оно заполнено, браузер ничего не отправляет, но
+показывает обычное «спасибо».
 
 ## Что заполнить до запуска
 
-- Контактный email — подвал `index.html`, раздел Contact в `privacy.html` и `terms.html`.
-- Ссылки на соцсети — подвал `index.html`.
+- Контактный email — раздел Contact в `privacy.html` и `terms.html`.
+- Соцсети: сейчас кнопка Social Media в подвале предлагает поделиться сайтом в
+  LinkedIn и Facebook. Когда появятся свои аккаунты, заменить на ссылки на них.
 - Юрлицо и адрес — `privacy.html`, `terms.html`.
 - Штат, чьё право применяется — `terms.html`.
 - Сервисы форм и рассылки — `privacy.html`, раздел Sharing.
 - Privacy Policy и Terms of Service — проверить у юриста и снять плашку черновика.
-- Фотографии животных — на сайте их пока нет.
+- Фотографии пришли вместе с версией от ChatGPT. Уточнить их происхождение и
+  права на использование.
 
 Все места помечены комментарием `<!-- TODO -->` или классом `todo` (в браузере
 такой текст выделен курсивом).

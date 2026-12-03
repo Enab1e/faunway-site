@@ -1,54 +1,47 @@
 # Faunway — design notes
 
 Short reference for anyone adding pages, languages, or features. Keep new work consistent with it.
+The design comes from the ChatGPT version Ilia chose in December 2026; the previous design is kept
+in git under the tag `claude-v1`.
 
 ## Idea
 
-Faunway = fauna + way. The site is built around the **way to the right care**: a map, a route, a
-destination. The memorable element is the hero: a working app preview where switching between
-pets (a dog, a parrot, a gecko, a horse) re-routes the map and changes the results. Everything
-around it stays quiet.
+A lively, photo-led site. The first screen is dark forest green with real animal photography (a
+macaw and a chameleon) and an interactive phone: choosing a pet changes the map pins and results.
+Every species gets its own photo card. Details open in dialogs instead of separate pages.
 
 ## Color
 
-| Name   | Hex       | Use |
-|--------|-----------|-----|
-| Ink    | `#10221D` | Text, primary buttons |
-| Pine   | `#11604F` | Brand color, links, logo |
-| Forest | `#0B3B32` | Dark sections (For Businesses) |
-| Mist   | `#EEF3EF` | Alternate section background, map paper |
-| Sun    | `#F4B740` | Waypoint: the logo dot, the top match pin. Never for large areas |
-| White  | `#FFFFFF` | Page background |
+| Name        | Hex       | Use |
+|-------------|-----------|-----|
+| Forest      | `#102B24` | Header, hero, 404, share image |
+| Deep pine   | `#15382D` | Vision section |
+| Button pine | `#214A38` | Dark buttons on light backgrounds |
+| Lime        | `#C5EAAA` | Main buttons on dark, logo on dark, "One app." (`#C1E5A5`) |
+| Ink         | `#172E26` | Body text |
+| Paper       | `#FAFBF7` | Page background |
 
-Habitat tints for species and map details: Sky `#E2EDF5`, Reef `#D9EEE8`, Meadow `#E7F0DC`,
-Dune `#F3EADB`.
-
-Avoid: paw prints, cartoon animals, bright saturated colors, a dog or cat as the only image.
+Section tints: `#EDF2E9` (services), `#E2ECDC` (personalized discovery), `#E9F1E2` (early access).
+Small labels: `#4A6B50` (passes contrast on every tint).
 
 ## Type
 
-One family: **Instrument Sans** (variable: width 75–100, weight 400–700).
+One family: **Inter** (Google Fonts, variable weight 400–800).
 
-- Display: weight 600, width 84, tracking −0.035em, very large.
-- Body: weight 400, width 100, 17px, line-height 1.6, lines under ~70 characters.
-- Sentence case everywhere. No all-caps labels.
+- Hero headline: weight 650, tracking −0.06em, line-height 0.94.
+- Section headlines: weight 600, tracking −0.048em.
+- Body: 15–16px, line-height ~1.5.
+- Small labels above headlines are uppercase, 11px, tracked out.
 
-## Layout
+## Photos
 
-- Left-aligned, generous whitespace, max content width 1200px.
-- Radius follows hierarchy: phone 44px, panels 28px, cards 18px, buttons 12px, chips fully round.
-- Only the phone mockup has a real shadow. Cards use a hairline border.
-- Numbers appear only where content is a sequence (How it works) or a legend (map pins ↔ results).
-
-## Motion
-
-One page-load moment (the phone rises, pins drop). Everything else moves only in response to
-the visitor (switching pets, filtering services). `prefers-reduced-motion` turns motion off.
+`assets/img/*.webp`: one per species (378×506), the hero (wide), and a provider photo. They came
+with the ChatGPT version. Before launch, confirm where they come from and that Faunway may use them.
 
 ## Content rules
 
 - American English. Confident, plain, professional.
 - No invented reviews, statistics, user counts, partner logos, or achievements.
-- Planned features (booking, payments, delivery, rental, transport, AI assistant) are always
-  labeled **Planned** and never shown as available.
-- App screens on the site are labeled as previews.
+- Planned features (booking, payments, delivery, rental, transport, AI assistant) are described as
+  future plans, never as available.
+- App screens and matches on the site are labeled as previews or examples.

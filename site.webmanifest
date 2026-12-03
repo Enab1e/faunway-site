@@ -2,10 +2,18 @@
   "name": "Faunway",
   "short_name": "Faunway",
   "icons": [
-    { "src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "/assets/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ],
-  "theme_color": "#11604F",
-  "background_color": "#FFFFFF",
+  "theme_color": "#102b24",
+  "background_color": "#102b24",
   "display": "browser"
 }

@@ -1,11 +1,12 @@
 """Render the PNG icons and the social share image from HTML.
 
-Run from the repository root after changing the logo or the slogan:
+Run from the repository root after changing the logo, the hero photo or the slogan:
     python tools/make-images.py
 
 Needs Playwright for Python (pip install playwright, then playwright install chromium)
-and an internet connection for the Instrument Sans font.
+and an internet connection for the Inter font.
 """
+import base64
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -13,54 +14,48 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "assets" / "img"
 
-FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">'
+FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">'
 
-# The logo mark on a square, full-bleed background. iOS and Android round the corners themselves.
-MARK_PATHS = """
-  <path d="M11 24.5V13a5 5 0 0 1 5-5h6.5M11 16.5h5.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="21.5" cy="16.5" r="2.4" fill="#F4B740"/>
-"""
+# The Faunway mark (viewBox 0 0 43 41), same paths as in index.html.
+MARK = ('<path d="M3 37.4 13.7 12C16.8 4.8 21.4 2.2 29.3 2.2H42l-3.5 7.1H28c-4.5 0-7 1.5-8.8 5.8l-8.9 22.3z"/>'
+        '<path d="M15.6 37.4 23 19.7c1.5-3.7 3.8-5.1 7.5-5.1h6.4l-3 6.8h-3.1c-1.4 0-2.1.7-2.8 2.3l-5.6 13.7z"/>')
 
 
 def icon_html(size: int) -> str:
-    # The mark sits inside the safe zone of a maskable icon (inner 80%).
+    # Square, full-bleed background: iOS and Android round the corners themselves.
+    # The mark stays inside the inner 70% so it survives maskable cropping.
     return f"""<!DOCTYPE html><html><body style="margin:0">
-<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#11604F"/>
-  <g transform="translate(16 16) scale(0.92) translate(-16.75 -16.25)">{MARK_PATHS}</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#14372b"/>
+  <g fill="#c5eaaa" transform="translate(11.5 12.5)">{MARK}</g>
 </svg></body></html>"""
 
 
-OG_HTML = f"""<!DOCTYPE html><html><head>{FONT}
+def og_html(hero_uri: str) -> str:
+    return f"""<!DOCTYPE html><html><head>{FONT}
 <style>
   * {{ margin: 0; box-sizing: border-box; }}
-  body {{ width: 1200px; height: 630px; overflow: hidden; background: #EEF3EF; color: #10221D;
-         font-family: "Instrument Sans", system-ui, sans-serif; position: relative; }}
-  .route {{ position: absolute; inset: 0; }}
-  .route path {{ fill: none; stroke: #11604F; stroke-opacity: 0.22; stroke-width: 3; stroke-dasharray: 3 16; stroke-linecap: round; }}
-  .wrap {{ position: absolute; inset: 0; padding: 72px 96px; display: flex; flex-direction: column; justify-content: space-between; }}
-  .brand {{ display: flex; align-items: center; gap: 18px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; }}
-  h1 {{ font-size: 108px; line-height: 0.95; font-weight: 600; font-variation-settings: "wdth" 80; letter-spacing: -0.035em; }}
+  body {{ width: 1200px; height: 630px; overflow: hidden; background: #102b24; color: #f8faf4;
+         font-family: Inter, Arial, sans-serif; position: relative; }}
+  .art {{ position: absolute; inset: 0 0 0 36%; background: url('{hero_uri}') 60% 45% / cover; }}
+  .art:before {{ content: ""; position: absolute; inset: 0;
+                 background: linear-gradient(90deg, #102b24 0%, rgba(16,43,36,.85) 12%, rgba(16,43,36,.15) 40%, transparent 60%); }}
+  .copy {{ position: absolute; left: 80px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }}
+  .brand {{ display: flex; align-items: center; gap: 12px; font-size: 38px; font-weight: 720; letter-spacing: -1.9px; margin-bottom: 44px; }}
+  .brand svg {{ width: 44px; height: 42px; fill: #c3e7a7; }}
+  h1 {{ font-size: 112px; font-weight: 650; line-height: .94; letter-spacing: -.06em; }}
   h1 span {{ display: block; }}
-  p {{ max-width: 600px; font-size: 28px; line-height: 1.35; color: #3E524B; letter-spacing: -0.005em; }}
+  h1 em {{ font-style: normal; color: #c1e5a5; }}
 </style></head><body>
-<svg class="route" viewBox="0 0 1200 630" aria-hidden="true">
-  <path d="M640 650 C 820 610, 980 600, 1030 470 S 1120 200, 1240 160"/>
-  <circle cx="1030" cy="470" r="13" fill="#F4B740"/>
-</svg>
-<div class="wrap">
-  <div class="brand">
-    <svg width="56" height="56" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#11604F"/>{MARK_PATHS}</svg>
-    Faunway
-  </div>
-  <h1><span>Any pet.</span><span>Any need.</span><span>One app.</span></h1>
-  <p>Trusted pet services and specialized care, matched to your animal.</p>
+<div class="art"></div>
+<div class="copy">
+  <div class="brand"><svg viewBox="0 0 43 41" aria-hidden="true">{MARK}</svg>Faunway</div>
+  <h1><span>Any pet.</span><span>Any need.</span><span><em>One app.</em></span></h1>
 </div>
 </body></html>"""
 
 
 def main() -> None:
-    IMG.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for name, size in [("apple-touch-icon.png", 180), ("icon-512.png", 512)]:
@@ -69,11 +64,12 @@ def main() -> None:
             page.screenshot(path=str(IMG / name))
             page.close()
         page = browser.new_page(viewport={"width": 1200, "height": 630})
-        page.set_content(OG_HTML, wait_until="networkidle")
+        hero = "data:image/webp;base64," + base64.b64encode((IMG / "hero.webp").read_bytes()).decode()
+        page.set_content(og_html(hero), wait_until="networkidle")
         page.evaluate("document.fonts.ready")
-        page.screenshot(path=str(IMG / "og-image.png"))
+        page.screenshot(path=str(IMG / "og-image.jpg"), type="jpeg", quality=88)
         browser.close()
-    for name in ("apple-touch-icon.png", "icon-512.png", "og-image.png"):
+    for name in ("apple-touch-icon.png", "icon-512.png", "og-image.jpg"):
         print(IMG / name, (IMG / name).stat().st_size, "bytes")
 
 

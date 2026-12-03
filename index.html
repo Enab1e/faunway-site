@@ -1,662 +1,95 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Faunway: Any pet. Any need. One app.</title>
-  <meta name="description" content="One app for every pet owner. Find vets, groomers, boarding, and specialists matched to your animal, from dogs and cats to birds, reptiles, and horses.">
-  <link rel="canonical" href="https://faunway.com/">
-  <meta name="theme-color" content="#11604F">
-  <script>document.documentElement.classList.add('js');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faunway | Any pet. Any need. One app.</title>
+<meta name="description" content="Discover Faunway, the pet services platform built around your animal. Explore care for every species and join early access for the U.S. launch.">
+<link rel="canonical" href="https://faunway.com/">
+<meta name="theme-color" content="#102b24">
 
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Faunway">
-  <meta property="og:title" content="Faunway: Any pet. Any need. One app.">
-  <meta property="og:description" content="One app for every pet owner. Find the services, care, and supplies that fit your animal.">
-  <meta property="og:url" content="https://faunway.com/">
-  <meta property="og:image" content="https://faunway.com/assets/img/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Faunway logo with the line Any pet. Any need. One app.">
-  <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Faunway">
+<meta property="og:title" content="Faunway | Any pet. Any need. One app.">
+<meta property="og:description" content="Discover Faunway, the pet services platform built around your animal. Explore care for every species and join early access for the U.S. launch.">
+<meta property="og:url" content="https://faunway.com/">
+<meta property="og:image" content="https://faunway.com/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Faunway: Any pet. Any need. One app. A macaw and a chameleon on a dark green background.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
-  <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
+<link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script src="assets/js/main.js" defer></script>
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://faunway.com/#organization",
-        "name": "Faunway",
-        "url": "https://faunway.com/",
-        "logo": "https://faunway.com/assets/img/apple-touch-icon.png",
-        "slogan": "Any pet. Any need. One app."
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://faunway.com/#website",
-        "name": "Faunway",
-        "url": "https://faunway.com/",
-        "inLanguage": "en-US",
-        "publisher": { "@id": "https://faunway.com/#organization" }
-      }
-    ]
-  }
-  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://faunway.com/#organization",
+      "name": "Faunway",
+      "url": "https://faunway.com/",
+      "logo": "https://faunway.com/assets/img/icon-512.png",
+      "slogan": "Any pet. Any need. One app."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://faunway.com/#website",
+      "name": "Faunway",
+      "url": "https://faunway.com/",
+      "inLanguage": "en-US",
+      "publisher": { "@id": "https://faunway.com/#organization" }
+    }
+  ]
+}
+</script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="i-clinic" viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M3 21h18"/><path d="M12 9v6M9 12h6"/></symbol>
-      <symbol id="i-emergency" viewBox="0 0 24 24"><path d="M6.5 18v-5a5.5 5.5 0 0 1 11 0v5"/><path d="M4.5 18h15v3h-15z"/><path d="M12 2.5v2M4.6 5.6l1.4 1.4M19.4 5.6 18 7"/></symbol>
-      <symbol id="i-specialist" viewBox="0 0 24 24"><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v2.5a4.5 4.5 0 0 0 9 0V13"/><circle cx="19" cy="11" r="2"/></symbol>
-      <symbol id="i-pharmacy" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="m9.5 9.5 5 5"/></symbol>
-      <symbol id="i-rehab" viewBox="0 0 24 24"><path d="M20.5 8.6c0 5-8.5 10.9-8.5 10.9S3.5 13.6 3.5 8.6A4.4 4.4 0 0 1 12 6.6a4.4 4.4 0 0 1 8.5 2z"/><path d="M4.5 12.5H8l1.5-2.5 2.5 5 1.5-2.5h6"/></symbol>
-      <symbol id="i-remote" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13.5" height="12" rx="2.5"/><path d="m16 10.5 5.5-3v9l-5.5-3"/></symbol>
-      <symbol id="i-memorial" viewBox="0 0 24 24"><path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z"/><path d="m5 19 8-8"/></symbol>
-      <symbol id="i-grooming" viewBox="0 0 24 24"><circle cx="6" cy="17.5" r="3"/><circle cx="18" cy="17.5" r="3"/><path d="M8.2 15.3 16 3M15.8 15.3 8 3"/></symbol>
-      <symbol id="i-boarding" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></symbol>
-      <symbol id="i-training" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
-      <symbol id="i-mobile" viewBox="0 0 24 24"><path d="M2.5 16.5v-9A1.5 1.5 0 0 1 4 6h10v10.5"/><path d="M14 9.5h3.8l3.7 4v3h-1.6"/><path d="M9.2 16.5h6.1"/><circle cx="7" cy="17" r="2"/><circle cx="17.6" cy="17" r="2"/></symbol>
-      <symbol id="i-store" viewBox="0 0 24 24"><path d="M5 8h14l-1 12.5H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
-      <symbol id="i-park" viewBox="0 0 24 24"><path d="M12 21v-6"/><path d="M12 15c-3.9 0-6.5-2.4-6.5-5.5S8.4 3 12 3s6.5 3.4 6.5 6.5S15.9 15 12 15z"/><path d="M8 21h8"/></symbol>
-      <symbol id="i-aquarium" viewBox="0 0 24 24"><path d="M2.5 12c2.6-3.7 7.2-5.3 11.5-3.2L19.5 6v12L14 15.2c-4.3 2.1-8.9.5-11.5-3.2z"/><circle cx="7.5" cy="11.3" r=".9" fill="currentColor" stroke="none"/></symbol>
-      <symbol id="i-equestrian" viewBox="0 0 24 24"><path d="M6 20.5 4.6 12a7.4 7.4 0 1 1 14.8 0L18 20.5h-2.6l1.2-8.3a4.6 4.6 0 1 0-9.2 0l1.2 8.3z"/></symbol>
-      <symbol id="i-insurance" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
-      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></symbol>
-      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5s1.1-6.1 3.4-8.5z"/></symbol>
-      <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/></symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-    </defs>
-  </svg>
-
-  <header class="site-header" data-header>
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Faunway home">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#11604F"/><path d="M11 24.5V13a5 5 0 0 1 5-5h6.5M11 16.5h5.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.5" cy="16.5" r="2.4" fill="#F4B740"/></svg>
-        <span class="brand-name">Faunway</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
-        <span class="visually-hidden">Menu</span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
-        <ul class="nav-list">
-          <li><a href="#top">Home</a></li>
-          <li><a href="#how-it-works">How It Works</a></li>
-          <li><a href="#services">Explore Services</a></li>
-          <li><a href="#business">For Businesses</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-        <a class="button button-primary nav-cta" href="#early-access">Get Early Access</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main" tabindex="-1">
-    <!-- Hero -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <svg class="hero-route" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M-40 720 C 260 690, 420 540, 640 560 S 980 700, 1120 520 S 1300 260, 1480 240"/>
-      </svg>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1 class="hero-title" id="hero-title">
-            <span>Any pet.</span>
-            <span>Any need.</span>
-            <span>One app.</span>
-          </h1>
-          <p class="hero-lede">Discover a smarter way to find trusted pet services, specialized care, and everything your animals need — all in one place.</p>
-          <div class="hero-actions">
-            <a class="button button-primary button-large" href="#early-access">Get Early Access</a>
-            <a class="button button-secondary button-large" href="#ecosystem">Discover Faunway</a>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="phone" role="region" aria-label="Faunway app preview" data-demo>
-            <div class="phone-screen">
-              <div class="app-status" aria-hidden="true">
-                <span>9:41</span>
-                <span class="status-dots"><i></i><i></i><i></i></span>
-              </div>
-
-              <div class="app-pets" role="group" aria-label="Choose a pet to see matching results">
-                <button class="pet-chip" type="button" data-pet="kiwi" aria-pressed="true">
-                  <span class="pet-avatar" data-tint="sky" aria-hidden="true">K</span>
-                  <span class="pet-name">Kiwi</span>
-                  <span class="pet-kind">Parrot</span>
-                </button>
-                <button class="pet-chip" type="button" data-pet="milo" aria-pressed="false">
-                  <span class="pet-avatar" data-tint="dune" aria-hidden="true">M</span>
-                  <span class="pet-name">Milo</span>
-                  <span class="pet-kind">Dog</span>
-                </button>
-                <button class="pet-chip" type="button" data-pet="pebble" aria-pressed="false">
-                  <span class="pet-avatar" data-tint="meadow" aria-hidden="true">P</span>
-                  <span class="pet-name">Pebble</span>
-                  <span class="pet-kind">Gecko</span>
-                </button>
-                <button class="pet-chip" type="button" data-pet="juniper" aria-pressed="false">
-                  <span class="pet-avatar" data-tint="reef" aria-hidden="true">J</span>
-                  <span class="pet-name">Juniper</span>
-                  <span class="pet-kind">Horse</span>
-                </button>
-              </div>
-
-              <div class="app-search" aria-hidden="true">
-                <svg class="icon"><use href="#i-search"/></svg>
-                <span data-query>Boarding for parrots</span>
-              </div>
-
-              <div class="app-map" aria-hidden="true">
-                <svg class="map-base" viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice">
-                  <rect width="300" height="220" fill="#E6EDE7"/>
-                  <path d="M-10 160 C 60 140, 95 178, 150 170 S 250 132, 310 146 L 310 198 C 250 186, 200 216, 150 212 S 50 194, -10 206 Z" fill="#CFE2E9"/>
-                  <rect x="18" y="18" width="92" height="56" rx="12" fill="#D5E5C5"/>
-                  <ellipse cx="232" cy="58" rx="46" ry="30" fill="#D5E5C5"/>
-                  <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
-                    <path d="M-10 104 C 80 94, 200 118, 310 98" stroke-width="9"/>
-                    <path d="M146 -10 C 140 70, 162 130, 148 230" stroke-width="9"/>
-                    <path d="M-10 46 L 310 36" stroke-width="4"/>
-                    <path d="M70 -10 L 88 230" stroke-width="4"/>
-                    <path d="M236 -10 L 222 230" stroke-width="4"/>
-                    <path d="M-10 138 L 120 132" stroke-width="3"/>
-                  </g>
-                </svg>
-                <span class="map-area" data-area="0"></span>
-                <span class="map-area" data-area="1"></span>
-                <span class="map-area" data-area="2"></span>
-                <span class="map-you"></span>
-                <span class="map-pin is-top" data-pin="0" style="left:30%;top:34%"><span>1</span></span>
-                <span class="map-pin" data-pin="1" style="left:70%;top:28%"><span>2</span></span>
-                <span class="map-pin is-mobile" data-pin="2" style="left:58%;top:62%"><span>3</span></span>
-              </div>
-
-              <div class="app-sheet">
-                <p class="sheet-title" data-sheet-title>For Kiwi, a parrot</p>
-                <ol class="results" data-results aria-live="polite">
-                  <li class="result">
-                    <span class="result-num is-top" aria-hidden="true">1</span>
-                    <span class="result-body"><span class="result-name">Bird boarding and sitting</span><span class="result-tags"><span class="tag">Parrots welcome</span></span></span>
-                    <span class="result-meta">2.1 mi</span>
-                  </li>
-                  <li class="result">
-                    <span class="result-num" aria-hidden="true">2</span>
-                    <span class="result-body"><span class="result-name">Avian veterinary clinic</span><span class="result-tags"><span class="tag">Sees birds</span></span></span>
-                    <span class="result-meta">3.4 mi</span>
-                  </li>
-                  <li class="result">
-                    <span class="result-num" aria-hidden="true">3</span>
-                    <span class="result-body"><span class="result-name">In-home pet sitter</span><span class="result-tags"><span class="tag">Birds OK</span></span></span>
-                    <span class="result-meta">Comes to you</span>
-                  </li>
-                </ol>
-              </div>
-            </div>
-          </div>
-          <p class="hero-caption">App preview. Switch between pets to see how the results change. Faunway is in development.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Universal pet ecosystem -->
-    <section class="section ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
-      <div class="container ecosystem-grid">
-        <div class="section-intro">
-          <h2 class="section-title" id="ecosystem-title">One world. Every animal.</h2>
-          <p class="section-lede">Faunway works for every kind of companion animal, from a first goldfish to a barn full of horses. Tell the app who you care for, and it looks for the care that fits.</p>
-        </div>
-        <ul class="species-list">
-          <li data-tint="dune"><span class="species-name">Dogs and cats</span><span class="species-needs">Vets, groomers, sitters, trainers, and parks</span></li>
-          <li data-tint="meadow"><span class="species-name">Rabbits and small mammals</span><span class="species-needs">Vets who see rabbits, guinea pigs, ferrets, and rats</span></li>
-          <li data-tint="sky"><span class="species-name">Birds</span><span class="species-needs">Avian vets, parrot boarding, and bird-safe supplies</span></li>
-          <li data-tint="meadow"><span class="species-name">Reptiles and amphibians</span><span class="species-needs">Reptile vets, emergency care, and habitat supplies</span></li>
-          <li data-tint="reef"><span class="species-name">Fish and aquariums</span><span class="species-needs">Tank setup, maintenance, and aquatic vets</span></li>
-          <li data-tint="dune"><span class="species-name">Horses and ponies</span><span class="species-needs">Mobile equine vets, farriers, stables, and arenas</span></li>
-          <li data-tint="sky"><span class="species-name">Exotic animals</span><span class="species-needs">Specialists for less common species</span></li>
-          <li data-tint="reef"><span class="species-name">Other companions</span><span class="species-needs">Goats, hedgehogs, tarantulas, and more</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Explore services -->
-    <section class="section services" id="services" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section-intro">
-          <h2 class="section-title" id="services-title">Everything your pet needs.</h2>
-          <p class="section-lede">Sixteen kinds of services in one app. Pick an animal to see which ones apply.</p>
-        </div>
-
-        <div class="filter" role="group" aria-label="Show services for" data-filter>
-          <button class="chip" type="button" data-filter-value="all" aria-pressed="true">All animals</button>
-          <button class="chip" type="button" data-filter-value="dog-cat" aria-pressed="false">Dogs and cats</button>
-          <button class="chip" type="button" data-filter-value="small" aria-pressed="false">Small mammals</button>
-          <button class="chip" type="button" data-filter-value="bird" aria-pressed="false">Birds</button>
-          <button class="chip" type="button" data-filter-value="reptile" aria-pressed="false">Reptiles and amphibians</button>
-          <button class="chip" type="button" data-filter-value="fish" aria-pressed="false">Fish</button>
-          <button class="chip" type="button" data-filter-value="horse" aria-pressed="false">Horses</button>
-          <button class="chip" type="button" data-filter-value="exotic" aria-pressed="false">Exotics</button>
-        </div>
-        <p class="filter-status" aria-live="polite" data-filter-status>All 16 service types.</p>
-
-        <ul class="service-grid" data-services>
-          <li class="service-card" data-for="all">
-            <svg class="icon" aria-hidden="true"><use href="#i-clinic"/></svg>
-            <h3>Veterinary clinics</h3>
-            <p>General practices, matched to the species each clinic treats.</p>
-          </li>
-          <li class="service-card" data-for="all">
-            <svg class="icon" aria-hidden="true"><use href="#i-emergency"/></svg>
-            <h3>Emergency vet care</h3>
-            <p>Urgent and after-hours care, including hospitals that take exotic animals.</p>
-          </li>
-          <li class="service-card" data-for="all">
-            <svg class="icon" aria-hidden="true"><use href="#i-specialist"/></svg>
-            <h3>Veterinary specialists</h3>
-            <p>Dentistry, dermatology, cardiology, exotic medicine, and other specialties.</p>
-          </li>
-          <li class="service-card" data-for="all">
-            <svg class="icon" aria-hidden="true"><use href="#i-pharmacy"/></svg>
-            <h3>Veterinary pharmacies</h3>
-            <p>Pharmacies that fill prescriptions for animals.</p>
-          </li>
-          <li class="service-card" data-for="dog-cat small horse">
-            <svg class="icon" aria-hidden="true"><use href="#i-rehab"/></svg>
-            <h3>Rehabilitation</h3>
-            <p>Physical therapy, hydrotherapy, and recovery after surgery or injury.</p>
-          </li>
-          <li class="service-card" data-for="all">
-            <svg class="icon" aria-hidden="true"><use href="#i-remote"/></svg>
-            <h3>Remote services</h3>
-            <p>Video consultations and online advice when you can't travel.</p>
-          </li>
-          <li class="service-card" data-for="all">
-            <svg class="icon" aria-hidden="true"><use href="#i-memorial"/></svg>
-            <h3>Palliative and memorial care</h3>
-            <p>Comfort care at the end of life, cremation, and memorial services.</p>
-          </li>
-          <li class="service-card" data-for="dog-cat small bird horse">
-            <svg class="icon" aria-hidden="true"><use href="#i-grooming"/></svg>
-            <h3>Grooming</h3>
-            <p>Groomers matched to your animal's species and size.</p>
-          </li>
-          <li class="service-card" data-for="all">
-            <svg class="icon" aria-hidden="true"><use href="#i-boarding"/></svg>
-            <h3>Boarding and pet sitting</h3>
-            <p>Boarding facilities and in-home sitters who know your kind of animal.</p>
-          </li>
-          <li class="service-card" data-for="dog-cat bird horse">
-            <svg class="icon" aria-hidden="true"><use href="#i-training"/></svg>
-            <h3>Training</h3>
-            <p>Obedience, behavior, and sport training.</p>
-          </li>
-          <li class="service-card" data-for="all">
-            <svg class="icon" aria-hidden="true"><use href="#i-mobile"/></svg>
-            <h3>Mobile specialists</h3>
-            <p>Vets, groomers, and trainers who come to you, shown by the area they serve.</p>
-          </li>
-          <li class="service-card" data-for="all">
-            <svg class="icon" aria-hidden="true"><use href="#i-store"/></svg>
-            <h3>Pet stores</h3>
-            <p>Food, habitats, and supplies for every species.</p>
-          </li>
-          <li class="service-card" data-for="dog-cat horse">
-            <svg class="icon" aria-hidden="true"><use href="#i-park"/></svg>
-            <h3>Parks and activity areas</h3>
-            <p>Dog parks, trails, and places to exercise and socialize.</p>
-          </li>
-          <li class="service-card" data-for="fish reptile">
-            <svg class="icon" aria-hidden="true"><use href="#i-aquarium"/></svg>
-            <h3>Aquarium services</h3>
-            <p>Setup, cleaning, and maintenance for freshwater and saltwater tanks.</p>
-          </li>
-          <li class="service-card" data-for="horse">
-            <svg class="icon" aria-hidden="true"><use href="#i-equestrian"/></svg>
-            <h3>Equestrian facilities</h3>
-            <p>Stables, arenas, farriers, and other equine services.</p>
-          </li>
-          <li class="service-card" data-for="dog-cat small bird reptile horse exotic">
-            <svg class="icon" aria-hidden="true"><use href="#i-insurance"/></svg>
-            <h3>Pet insurance</h3>
-            <p>Insurance providers that cover your type of animal.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- How it works -->
-    <section class="section how" id="how-it-works" aria-labelledby="how-title">
-      <div class="container">
-        <div class="section-intro">
-          <h2 class="section-title" id="how-title">From your pet to the right provider in three steps.</h2>
-        </div>
-        <ol class="steps">
-          <li class="step">
-            <div class="step-screen" aria-hidden="true">
-              <p class="mini-title">Add a pet</p>
-              <div class="mini-field"><span class="mini-label">Name</span><span class="mini-value">Pebble</span></div>
-              <div class="mini-species">
-                <span>Dog</span><span>Cat</span><span>Bird</span><span class="is-selected">Reptile</span>
-                <span>Fish</span><span>Horse</span><span>Rabbit</span><span>Other</span>
-              </div>
-              <div class="mini-field"><span class="mini-label">Type</span><span class="mini-value">Leopard gecko</span></div>
-            </div>
-            <p class="step-num">Step 1</p>
-            <h3>Add your pets</h3>
-            <p>Create a profile for each animal: species, breed or type, age, and anything special about their care.</p>
-          </li>
-          <li class="step">
-            <div class="step-screen" aria-hidden="true">
-              <div class="mini-search"><svg class="icon"><use href="#i-search"/></svg>Emergency care</div>
-              <div class="mini-chips"><span class="is-selected">Pebble</span><span>Open now</span><span>Within 10 mi</span></div>
-              <div class="mini-row"><span class="mini-dot"></span><span>Exotic animal emergency hospital</span></div>
-              <div class="mini-row"><span class="mini-dot"></span><span>Reptile and amphibian vet</span></div>
-              <div class="mini-row"><span class="mini-dot is-online"></span><span>Exotic vet video consult</span></div>
-            </div>
-            <p class="step-num">Step 2</p>
-            <h3>Find what they need</h3>
-            <p>Search by service and see results that fit your animal's species, its needs, and your location.</p>
-          </li>
-          <li class="step">
-            <div class="step-screen" aria-hidden="true">
-              <p class="mini-title">Exotic animal emergency hospital</p>
-              <div class="mini-tags"><span>Treats reptiles</span><span>Open 24/7</span></div>
-              <div class="mini-actions">
-                <span><svg class="icon"><use href="#i-phone"/></svg>Call</span>
-                <span><svg class="icon"><use href="#i-globe"/></svg>Website</span>
-                <span><svg class="icon"><use href="#i-route"/></svg>Directions</span>
-              </div>
-            </div>
-            <p class="step-num">Step 3</p>
-            <h3>Connect with the right providers</h3>
-            <p>Choose the business or specialist that fits and contact them directly.</p>
-          </li>
-        </ol>
-        <p class="how-note">Results live on an interactive map that shows places you can visit, the areas mobile specialists serve, and services you can use remotely.</p>
-      </div>
-    </section>
-
-    <!-- Personalized discovery -->
-    <section class="section personalized" id="personalized" aria-labelledby="personalized-title">
-      <div class="container">
-        <div class="section-intro">
-          <h2 class="section-title" id="personalized-title">Built around your pets.</h2>
-          <p class="section-lede">General search tools sort businesses into broad categories. Faunway starts with your animal, so every search answers a narrower question: who can help this pet?</p>
-        </div>
-
-        <div class="compare">
-          <figure class="compare-panel is-generic">
-            <figcaption><span class="compare-label">A general search</span><span class="compare-query">"vet near me"</span></figcaption>
-            <ul>
-              <li><span>Animal hospital</span><span class="tag tag-muted">Species not listed</span></li>
-              <li><span>Family pet clinic</span><span class="tag tag-muted">Dogs and cats</span></li>
-              <li><span>Veterinary center</span><span class="tag tag-muted">Species not listed</span></li>
-              <li><span>Pet wellness clinic</span><span class="tag tag-muted">Dogs and cats</span></li>
-            </ul>
-            <p class="compare-foot">You still have to call around to find out who sees rabbits.</p>
-          </figure>
-          <figure class="compare-panel is-faunway">
-            <figcaption><span class="compare-label">Faunway, for Clover the rabbit</span><span class="compare-query">"vet"</span></figcaption>
-            <ul>
-              <li><span>Exotic and small mammal clinic</span><span class="tag tag-match"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sees rabbits</span></li>
-              <li><span>Mixed practice with an exotics vet</span><span class="tag tag-match"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sees rabbits</span></li>
-              <li><span>Mobile veterinarian</span><span class="tag tag-match"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sees rabbits</span></li>
-            </ul>
-            <p class="compare-foot">Every result works with rabbits.</p>
-          </figure>
-        </div>
-        <p class="compare-note">Illustration. Business names are examples.</p>
-
-        <div class="reach">
-          <div class="reach-item">
-            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-            <h3>Places you visit</h3>
-            <p>Clinics, stores, stables, and parks, on the map.</p>
-          </div>
-          <div class="reach-item">
-            <svg class="icon" aria-hidden="true"><use href="#i-mobile"/></svg>
-            <h3>Specialists who come to you</h3>
-            <p>Mobile vets, groomers, and trainers, shown by the area they serve.</p>
-          </div>
-          <div class="reach-item">
-            <svg class="icon" aria-hidden="true"><use href="#i-remote"/></svg>
-            <h3>Care from anywhere</h3>
-            <p>Consultations and other services you can use remotely.</p>
-          </div>
-        </div>
-
-        <div class="data-block">
-          <div class="data-head">
-            <h3 class="data-title">How we build our listings</h3>
-            <p class="data-lede">Accurate, current information is a priority in how Faunway builds and maintains its directory.</p>
-          </div>
-          <ul class="data-list">
-            <li><h4>Permitted sources</h4><p>We start from data sources we're allowed to use.</p></li>
-            <li><h4>Official websites</h4><p>AI reviews each business's own website to learn which animals and services it covers.</p></li>
-            <li><h4>Direct confirmation</h4><p>We confirm details with businesses, and owners can update their own listings.</p></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- For businesses -->
-    <section class="section business" id="business" aria-labelledby="business-title">
-      <div class="container business-grid">
-        <div class="business-copy">
-          <h2 class="section-title" id="business-title">Connect with the pet owners who need you.</h2>
-          <p class="section-lede">Faunway shows your business to owners whose animals match what you do, whether you run a large clinic, a one-person mobile service, or an aquarium shop.</p>
-          <ul class="benefits">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div><h3>Free basic listing</h3><p>Your business can appear in Faunway at no cost.</p></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div><h3>Confirm your business</h3><p>Claim your listing to show that you're the owner.</p></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div><h3>Manage your services</h3><p>Keep the animals you work with, your services, hours, and service area up to date.</p></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div><h3>Reach the right owners</h3><p>Appear for people whose animals match what you offer.</p></div></li>
-            <li class="is-planned"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><div><h3>Growth tools <span class="badge-planned">Planned</span></h3><p>Promotion and business tools are on our roadmap.</p></div></li>
-          </ul>
-        </div>
-
-        <form class="form-card" id="business-form" data-form="business" novalidate>
-          <h3 class="form-title">Join Faunway for Business</h3>
-          <p class="form-intro">Tell us about your business and we'll be in touch about your listing.</p>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="b-name">Your name</label>
-              <input id="b-name" name="name" type="text" autocomplete="name" required>
-            </div>
-            <div class="field">
-              <label for="b-email">Work email</label>
-              <input id="b-email" name="email" type="email" autocomplete="email" required aria-describedby="b-email-error">
-              <p class="field-error" id="b-email-error" hidden></p>
-            </div>
-          </div>
-          <div class="field">
-            <label for="b-business">Business name</label>
-            <input id="b-business" name="business_name" type="text" autocomplete="organization" required>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="b-type">Type of business</label>
-              <select id="b-type" name="business_type" required>
-                <option value="">Choose one</option>
-                <option>Veterinary clinic</option>
-                <option>Emergency veterinary care</option>
-                <option>Veterinary specialist</option>
-                <option>Veterinary pharmacy</option>
-                <option>Rehabilitation</option>
-                <option>Remote services</option>
-                <option>Palliative or memorial care</option>
-                <option>Grooming</option>
-                <option>Boarding or pet sitting</option>
-                <option>Training</option>
-                <option>Mobile specialist</option>
-                <option>Pet store</option>
-                <option>Park or activity area</option>
-                <option>Aquarium services</option>
-                <option>Equestrian facility</option>
-                <option>Pet insurance</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="b-location">City and state</label>
-              <input id="b-location" name="location" type="text" autocomplete="address-level2" placeholder="Austin, TX" required>
-            </div>
-          </div>
-          <div class="field">
-            <label for="b-website">Website <span class="optional">(optional)</span></label>
-            <input id="b-website" name="website" type="url" autocomplete="url" placeholder="https://" aria-describedby="b-website-error">
-            <p class="field-error" id="b-website-error" hidden></p>
-          </div>
-          <fieldset class="field">
-            <legend>Animals you work with <span class="optional">(optional)</span></legend>
-            <div class="check-chips">
-              <label><input type="checkbox" name="animals" value="Dogs and cats"><span>Dogs and cats</span></label>
-              <label><input type="checkbox" name="animals" value="Small mammals"><span>Small mammals</span></label>
-              <label><input type="checkbox" name="animals" value="Birds"><span>Birds</span></label>
-              <label><input type="checkbox" name="animals" value="Reptiles and amphibians"><span>Reptiles and amphibians</span></label>
-              <label><input type="checkbox" name="animals" value="Fish"><span>Fish</span></label>
-              <label><input type="checkbox" name="animals" value="Horses"><span>Horses</span></label>
-              <label><input type="checkbox" name="animals" value="Exotics"><span>Exotics</span></label>
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="b-message">Anything else <span class="optional">(optional)</span></label>
-            <textarea id="b-message" name="message" rows="3"></textarea>
-          </div>
-          <div class="hp" aria-hidden="true">
-            <label for="b-company-site">Leave this field empty</label>
-            <input id="b-company-site" name="company_site" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <button class="button button-sun button-large button-block" type="submit">Join Faunway for Business</button>
-          <p class="form-status" role="status" data-form-status></p>
-          <p class="form-fine">By sending this form you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
-        </form>
-      </div>
-    </section>
-
-    <!-- Vision -->
-    <section class="section vision" id="about" aria-labelledby="vision-title">
-      <div class="container vision-grid">
-        <div>
-          <h2 class="section-title vision-title" id="vision-title">The future of pet services is connected.</h2>
-        </div>
-        <div class="vision-body">
-          <p>Today, caring for an animal means juggling search engines, directories, social media groups, and a separate app for each kind of service. Owners of birds, reptiles, horses, and other less common animals often have the hardest time finding the right care.</p>
-          <p>Faunway's mission is to bring this fragmented industry together in one accessible platform, so that whatever animal you have and whatever it needs, Faunway is where you start. We're starting in the United States and plan to expand internationally.</p>
-          <div class="roadmap">
-            <h3>Next on our roadmap</h3>
-            <ul>
-              <li><span>Booking and payments</span><span class="badge-planned">Planned</span></li>
-              <li><span>Delivery</span><span class="badge-planned">Planned</span></li>
-              <li><span>Equipment rental</span><span class="badge-planned">Planned</span></li>
-              <li><span>Pet transportation</span><span class="badge-planned">Planned</span></li>
-              <li><span>An AI assistant for your pet's needs</span><span class="badge-planned">Planned</span></li>
-            </ul>
-            <p class="roadmap-note">These features are planned and not available yet.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Early access -->
-    <section class="section early" id="early-access" aria-labelledby="early-title">
-      <div class="container early-grid">
-        <div>
-          <h2 class="section-title" id="early-title">Be among the first to use Faunway.</h2>
-          <p class="section-lede">Join the early access list. We'll email you when the app launches and share occasional product news.</p>
-        </div>
-        <form class="early-form" id="early-form" data-form="early" novalidate>
-          <div class="field">
-            <label for="e-email">Email</label>
-            <div class="inline-field">
-              <input id="e-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email-error">
-              <button class="button button-primary button-large" type="submit">Get Early Access</button>
-            </div>
-            <p class="field-error" id="e-email-error" hidden></p>
-          </div>
-          <fieldset class="field">
-            <legend>Which animals do you care for? <span class="optional">(optional)</span></legend>
-            <div class="check-chips">
-              <label><input type="checkbox" name="animals" value="Dogs and cats"><span>Dogs and cats</span></label>
-              <label><input type="checkbox" name="animals" value="Small mammals"><span>Small mammals</span></label>
-              <label><input type="checkbox" name="animals" value="Birds"><span>Birds</span></label>
-              <label><input type="checkbox" name="animals" value="Reptiles and amphibians"><span>Reptiles and amphibians</span></label>
-              <label><input type="checkbox" name="animals" value="Fish"><span>Fish</span></label>
-              <label><input type="checkbox" name="animals" value="Horses"><span>Horses</span></label>
-              <label><input type="checkbox" name="animals" value="Exotics"><span>Exotics</span></label>
-              <label><input type="checkbox" name="animals" value="Other"><span>Other</span></label>
-            </div>
-          </fieldset>
-          <div class="hp" aria-hidden="true">
-            <label for="e-company-site">Leave this field empty</label>
-            <input id="e-company-site" name="company_site" type="text" tabindex="-1" autocomplete="off">
-          </div>
-          <p class="form-status" role="status" data-form-status></p>
-          <p class="form-fine">We use your email only for Faunway news, and you can ask us to remove it at any time. See our <a href="privacy.html">Privacy Policy</a>.</p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="#top" aria-label="Faunway home">
-          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#11604F"/><path d="M11 24.5V13a5 5 0 0 1 5-5h6.5M11 16.5h5.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.5" cy="16.5" r="2.4" fill="#F4B740"/></svg>
-          <span class="brand-name">Faunway</span>
-        </a>
-        <p>Any pet. Any need. One app.</p>
-      </div>
-      <nav class="footer-col" aria-label="Company">
-        <h2>Company</h2>
-        <ul>
-          <li><a href="#about">About Faunway</a></li>
-          <li><a href="#business">For Businesses</a></li>
-          <li><a href="#early-access">Get Early Access</a></li>
-        </ul>
-      </nav>
-      <nav class="footer-col" aria-label="Legal">
-        <h2>Legal</h2>
-        <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Service</a></li>
-        </ul>
-      </nav>
-      <div class="footer-col" id="contact">
-        <h2>Contact</h2>
-        <ul>
-          <!-- TODO: add the public contact email -->
-          <li><span class="todo">Email address coming soon</span></li>
-          <li><a href="#business">Business inquiries</a></li>
-        </ul>
-        <h2 class="footer-subhead">Social media</h2>
-        <!-- TODO: add links to Faunway's social media accounts -->
-        <p class="todo">Links coming soon</p>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>&copy; <span data-year>2026</span> Faunway. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <script src="assets/js/main.js" defer></script>
+<body><a class="skip" href="#main">Skip to content</a><div id="home" class="hero-area"><header class="topbar"><div class="wrap nav-inner"><a class="brand" href="#home" aria-label="Faunway home"><span class="wordmark" translate="no"><span class="mark"><svg aria-hidden="true" viewBox="0 0 43 41" fill="currentColor"><path d="M3 37.4 13.7 12C16.8 4.8 21.4 2.2 29.3 2.2H42l-3.5 7.1H28c-4.5 0-7 1.5-8.8 5.8l-8.9 22.3z"/><path d="M15.6 37.4 23 19.7c1.5-3.7 3.8-5.1 7.5-5.1h6.4l-3 6.8h-3.1c-1.4 0-2.1.7-2.8 2.3l-5.6 13.7z"/></svg></span>Faunway</span></a><nav id="main-nav" aria-label="Main navigation"><a href="#home" class="current">Home</a><a href="#how-it-works" >How It Works</a><a href="#services" >Explore Services</a><a href="#business" >For Businesses</a><a href="#about" >About</a><a href="#contact" >Contact</a></nav><a class="btn nav-cta" href="#early-access">Get Early Access</a><button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header></div>
+<main id="main" tabindex="-1"><div class="hero-area"><section class="hero" aria-labelledby="hero-title"><div class="hero-art" role="img" aria-label="A blue-and-gold macaw and a green chameleon perched among tropical foliage"></div>
+<div class="wrap hero-inner"><div class="hero-copy">
+ <p class="launch-pill"><i></i> Early access <span>·</span> U.S. launch</p>
+ <h1 id="hero-title">Any pet.<br>Any need.<br><em>One app.</em></h1>
+ <p class="hero-description">Discover a smarter way to find trusted pet services, specialized care, and everything your animals need — all in one place.</p>
+ <div class="hero-actions"><a href="#early-access" class="btn btn-lime">Get Early Access</a><a href="#ecosystem" class="btn btn-outline">Discover Faunway</a></div>
+ </div><div class="device-position"><div class="device" aria-label="Interactive Faunway app preview">
+ <div class="screen"><div class="system-bar"><b>9:41</b><i></i><span>▮▮▮ <span class="battery"></span></span></div>
+ <div class="app-header"><span class="mini-brand"><span class="mark"><svg aria-hidden="true" viewBox="0 0 43 41" fill="currentColor"><path d="M3 37.4 13.7 12C16.8 4.8 21.4 2.2 29.3 2.2H42l-3.5 7.1H28c-4.5 0-7 1.5-8.8 5.8l-8.9 22.3z"/><path d="M15.6 37.4 23 19.7c1.5-3.7 3.8-5.1 7.5-5.1h6.4l-3 6.8h-3.1c-1.4 0-2.1.7-2.8 2.3l-5.6 13.7z"/></svg></span>Faunway</span><button type="button" class="app-profile" data-open="profiles" aria-label="Choose a pet profile"><img src="assets/img/rabbit.webp" alt="" loading="eager" decoding="async" width="378" height="506"></button></div>
+ <button type="button" class="phone-search" data-open="profiles"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span id="phone-search-text">Find care for Clover</span><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+ <div class="app-map">
+ <div class="map-paper"></div><span class="map-label ml1">PACIFIC HEIGHTS</span><span class="map-label ml2">JAPANTOWN</span><span class="map-label ml3">SAN FRANCISCO</span>
+ <button type="button" class="pin pin-0" data-map-pin="0" aria-pressed="true" aria-label="Preview Rabbit veterinary care"><span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span></button><button type="button" class="pin pin-1" data-map-pin="1" aria-pressed="false" aria-label="Preview Rabbit boarding"><span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 11 10-8 10 8m-18-1v11h6v-7h4v7h6V10"/></svg></span></button><button type="button" class="pin pin-2" data-map-pin="2" aria-pressed="false" aria-label="Preview Small-pet supplies"><span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l1 13H3zM8 8V7a4 4 0 0 1 8 0v1"/></svg></span></button>
+ <i class="location-point"></i></div>
+ <div class="result-sheet" aria-live="polite" aria-atomic="true"><div class="grab"></div><div class="app-overline">PERSONALIZED DISCOVERY</div><b>Near you</b>
+ <div class="phone-result"><span class="result-icon" id="phone-result-icon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><span><strong id="phone-title">Rabbit veterinary care</strong><small id="phone-tag">For Clover · In person</small></span></div>
+ </div><div class="phone-bottom"><span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16.4 7.6-2.8 6-6 2.8 2.8-6z"/></svg>Explore</span><button type="button" data-open="profiles"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><path d="M2 21v-2a7 7 0 0 1 14 0v2m0-15a3 3 0 0 1 0 6m2 3q4 1 4 5"/></svg>My pets</button></div>
+ <div class="phone-home"></div></div></div></div><div class="preview-caption"><span></span> Interactive app preview</div></div></section></div>
+<div class="main-content">
+<section id="ecosystem" class="ecosystem section"><div class="wrap"><div class="row-head"><div><div class="eyebrow">The ecosystem</div><h2>One world. Every animal.</h2></div><div class="rail-controls"><button aria-label="Previous animal groups" data-scroll="-1" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg></button><button aria-label="Next animal groups" data-scroll="1"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg></button></div></div>
+ <p class="section-lead">Discover care for the animals you share your life with.</p>
+ <div class="animal-rail" aria-label="Explore by animal"><button type="button" class="animal-card" data-animal="dog" aria-label="Explore Dogs"><img src="assets/img/dog.webp" alt="" loading="lazy" decoding="async" width="378" height="506"><span class="animal-caption">Dogs<i><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i></span></button><button type="button" class="animal-card" data-animal="cat" aria-label="Explore Cats"><img src="assets/img/cat.webp" alt="" loading="lazy" decoding="async" width="378" height="506"><span class="animal-caption">Cats<i><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i></span></button><button type="button" class="animal-card" data-animal="rabbit" aria-label="Explore Rabbits & small mammals"><img src="assets/img/rabbit.webp" alt="" loading="lazy" decoding="async" width="378" height="506"><span class="animal-caption">Small mammals<i><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i></span></button><button type="button" class="animal-card" data-animal="bird" aria-label="Explore Birds"><img src="assets/img/bird.webp" alt="" loading="lazy" decoding="async" width="378" height="506"><span class="animal-caption">Birds<i><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i></span></button><button type="button" class="animal-card" data-animal="reptile" aria-label="Explore Reptiles & amphibians"><img src="assets/img/reptile.webp" alt="" loading="lazy" decoding="async" width="378" height="506"><span class="animal-caption">Reptiles<i><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i></span></button><button type="button" class="animal-card" data-animal="fish" aria-label="Explore Fish & aquatic animals"><img src="assets/img/fish.webp" alt="" loading="lazy" decoding="async" width="378" height="506"><span class="animal-caption">Fish<i><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i></span></button><button type="button" class="animal-card" data-animal="horse" aria-label="Explore Horses & ponies"><img src="assets/img/horse.webp" alt="" loading="lazy" decoding="async" width="378" height="506"><span class="animal-caption">Horses<i><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i></span></button><button type="button" class="animal-card" data-animal="exotic" aria-label="Explore Exotic animals & other companions"><img src="assets/img/exotic.webp" alt="" loading="lazy" decoding="async" width="378" height="506"><span class="animal-caption">Other companions<i><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i></span></button></div>
+ </div></section>
+<section id="services" class="section services"><div class="wrap"><div class="row-head"><div><div class="eyebrow">Explore services</div><h2>Everything your pet needs.</h2></div></div><p class="section-lead">Explore the services Faunway is bringing together for its U.S. launch.</p>
+ <div class="service-grid"><button class="service-card" type="button" data-service="0"><span class="service-icon"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><span class="service-text"><strong>Veterinary care</strong><span>From a routine visit to a specialist who knows your species.</span></span><i><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i></button><button class="service-card" type="button" data-service="1"><span class="service-icon"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.3 8.3 12 12m-12-4.6 12-12"/></svg></span><span class="service-text"><strong>Grooming & daily care</strong><span>Everyday support for a companion’s coat, habits, and routine.</span></span><i><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i></button><button class="service-card" type="button" data-service="2"><span class="service-icon"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 11 10-8 10 8m-18-1v11h6v-7h4v7h6V10"/></svg></span><span class="service-text"><strong>Boarding & sitting</strong><span>The right environment for the days you’re away.</span></span><i><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i></button><button class="service-card" type="button" data-service="3"><span class="service-icon"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l1 13H3zM8 8V7a4 4 0 0 1 8 0v1"/></svg></span><span class="service-text"><strong>Shops & supplies</strong><span>Food, habitats, and equipment for all kinds of companions.</span></span><i><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i></button><button class="service-card" type="button" data-service="4"><span class="service-icon"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7q3-4 6 0t6 0t8 0M2 12q3-4 6 0t6 0t8 0M2 17q3-4 6 0t6 0t8 0"/></svg></span><span class="service-text"><strong>Specialty services</strong><span>Expertise for aquariums, stables, and changing care needs.</span></span><i><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i></button><button class="service-card" type="button" data-service="5"><span class="service-icon"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></span><span class="service-text"><strong>Mobile & remote</strong><span>Care in your home, at the stable, or from a distance.</span></span><i><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i></button></div></div></section>
+<section id="how-it-works" class="section how"><div class="wrap"><div class="eyebrow">How it works</div><h2>From pet profile to provider.</h2>
+ <div class="steps"><article class="step"><div class="step-visual s0"><div class="step-profile"><span class="avatar"><img src="assets/img/rabbit.webp" alt="" loading="lazy" decoding="async" width="378" height="506"></span><div><b>Clover</b><small>Rabbit</small></div><span class="verified"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></span></div></div><span class="step-num">Step 1</span><h3>Add your pets</h3><p>Create a profile for each companion. Start with their species and add details that matter for their care.</p></article><article class="step"><div class="step-visual s1"><div class="step-search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Rabbit veterinary care</div></div><span class="step-num">Step 2</span><h3>Find what they need</h3><p>Explore a map tailored to your pet, the service you need, and the area you want to search.</p></article><article class="step"><div class="step-visual s2"><div class="step-connect"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 4.5-7 11-7 11S5 14.5 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg> In person</span><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg> Contact</span></div></div><span class="step-num">Step 3</span><h3>Connect with the right providers</h3><p>Review the animals a provider sees and how they work, then reach out to confirm the details.</p></article></div></div></section>
+<section id="discovery" class="section discovery"><div class="wrap discover-grid"><div><div class="eyebrow">Personalized discovery</div><h2>Built around <br>your pets.</h2><p class="section-lead">A rabbit, a parrot, and a horse can share a ZIP code and need entirely different care. Choose a profile to see how the results change.</p><div class="demo-profiles" aria-label="Choose an example pet"><button type="button" class="profile-option" data-demo-pet="rabbit" aria-pressed="true"><span class="avatar"><img src="assets/img/rabbit.webp" alt="" loading="lazy" decoding="async" width="378" height="506"></span><span>Rabbit</span></button><button type="button" class="profile-option" data-demo-pet="bird" aria-pressed="false"><span class="avatar"><img src="assets/img/bird.webp" alt="" loading="lazy" decoding="async" width="378" height="506"></span><span>Lovebird</span></button><button type="button" class="profile-option" data-demo-pet="horse" aria-pressed="false"><span class="avatar"><img src="assets/img/horse.webp" alt="" loading="lazy" decoding="async" width="378" height="506"></span><span>Horse</span></button></div></div>
+ <div class="discovery-result" aria-live="polite"><div class="discovery-photo" id="demo-photo"><img src="assets/img/rabbit.webp" alt="" loading="lazy" decoding="async" width="378" height="506"></div><div class="discovery-card"><span class="example-label">Example match</span><h3 id="demo-title">A vet who sees rabbits</h3><p id="demo-reason">A rabbit profile brings forward clinics that list rabbit care and sitters familiar with small mammals.</p><div class="demo-tags"><span id="demo-type">Rabbit</span><span id="demo-mode">In person</span></div></div></div></div></section>
+<section id="business" class="section businesses"><div class="wrap biz-grid"><img class="biz-photo" src="assets/img/provider.webp" width="1080" height="720" loading="lazy" decoding="async" alt="An avian veterinarian examining a cockatiel at its perch"><div><div class="eyebrow">For businesses</div><h2>Connect with the pet owners who need you.</h2><p class="section-lead">Join the provider interest list for the U.S. launch. Help owners discover which animals you serve, where you work, and what you offer.</p>
+ <ul class="benefits"><li><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>A free basic listing at launch</li><li><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>A way to claim your organization and manage its services</li><li><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Discovery by species, specialty, and service area</li></ul><p class="fine">Additional promotion and business growth tools are planned for later.</p><button class="btn btn-green" data-open="business">Join Faunway for Business</button></div></div></section>
+<section id="about" class="section vision"><div class="wrap vision-grid"><div><div class="eyebrow">Our vision</div><h2>The future of pet services is connected.</h2></div><div><p class="vision-intro">One place to start whenever your animal needs something.</p><p>Faunway is building a structured directory from permitted sources, AI-assisted review of providers’ official websites, and direct confirmation. Species, services, and service areas are recorded separately so a listing can answer the questions that matter.</p><p>We’re starting in the United States, with international expansion ahead. Future plans include booking, payments, delivery, equipment rental, pet transportation, and a personal AI assistant.</p></div></div></section>
+<section id="early-access" class="section signup"><div class="wrap signup-grid"><div><div class="eyebrow">Early access</div><h2>Be part of the launch.</h2><p>Leave your email to hear when Faunway is ready for you and your pets.</p></div><form data-form="owner" method="post"><label class="sr-only" for="owner-email">Email address</label><div class="email-row"><input id="owner-email" type="email" name="email" inputmode="email" spellcheck="false" autocapitalize="none" autocomplete="email" maxlength="254" required placeholder="Your email address"><button class="btn btn-green" type="submit">Get Early Access</button></div><label class="honey" aria-hidden="true">Leave this field empty<input name="website_confirm" tabindex="-1" autocomplete="off"></label><input type="hidden" name="kind" value="owner"><p class="form-note">By signing up, you agree to receive launch updates. <a href="privacy.html">Privacy Policy</a></p><p class="feedback" role="status"></p></form></div></section></div></main>
+<footer><div class="wrap"><div class="footer-main"><a href="#home" class="brand" aria-label="Faunway home"><span class="wordmark" translate="no"><span class="mark"><svg aria-hidden="true" viewBox="0 0 43 41" fill="currentColor"><path d="M3 37.4 13.7 12C16.8 4.8 21.4 2.2 29.3 2.2H42l-3.5 7.1H28c-4.5 0-7 1.5-8.8 5.8l-8.9 22.3z"/><path d="M15.6 37.4 23 19.7c1.5-3.7 3.8-5.1 7.5-5.1h6.4l-3 6.8h-3.1c-1.4 0-2.1.7-2.8 2.3l-5.6 13.7z"/></svg></span>Faunway</span></a><div class="footer-nav"><a href="#about">About Faunway</a><a href="#business">For Businesses</a><a href="#contact">Contact</a><button data-open="social">Social Media</button></div></div><div class="footer-base"><span>© Faunway</span><div><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></div></div></div></footer>
+<dialog id="modal" aria-labelledby="modal-title"><button class="dialog-close" aria-label="Close dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button><div id="modal-content"></div></dialog>
 </body>
 </html>
