@@ -64,6 +64,9 @@ Contact — `email`, `topic`, `message`. Поле `website_confirm` — лову
 - Юрлицо и адрес — `privacy.html`, `terms.html`.
 - Штат, чьё право применяется — `terms.html`.
 - Privacy Policy и Terms of Service — проверить у юриста и снять плашку черновика.
+- Формы (отложено): FormSubmit отвечает 30–75 секунд и иногда даёт ошибку 500.
+  Решить: перейти на Formspree (нужен аккаунт) или показать посетителю
+  «Sending can take up to a minute».
 
 Все места помечены комментарием `<!-- TODO -->` или классом `todo` (в браузере
 такой текст выделен курсивом).
