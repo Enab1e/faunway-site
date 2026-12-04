@@ -1,4 +1,5 @@
-/* Forms are delivered by FormSubmit (formsubmit.co) to this mailbox as JSON.
+/* Forms are delivered by FormSubmit (formsubmit.co) to this mailbox. They post plain form data
+   (no custom headers), so the browser sends one request instead of a CORS preflight plus the request.
    If FORM_ENDPOINT is empty, the forms check the input and tell the visitor that nothing was sent. */
 const FORM_ENDPOINT = 'https://formsubmit.co/ajax/admin@faunway.com';
 const FORM_SUBJECTS = {owner: 'Faunway: early access signup', business: 'Faunway: business interest', contact: 'Faunway: contact message'};
@@ -141,7 +142,7 @@ document.addEventListener("submit",async e=>{
  if(values.website_confirm){feedback.textContent=done;form.reset();return}
  if(!FORM_ENDPOINT){feedback.textContent="This form isn’t connected yet, so nothing was sent. To reach us now, email admin@faunway.com.";return}
  data.delete("website_confirm");const payload={...Object.fromEntries(data),_subject:FORM_SUBJECTS[values.kind]||"Faunway: website form",_replyto:values.email,_template:"table"};form.dataset.sending="yes";submit.disabled=true;submit.textContent="Sending…";feedback.textContent="";
- try{const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)});const reply=await r.json().catch(()=>({}));if(!r.ok||String(reply.success)==="false")throw new Error("Your submission could not be sent. Please try again, or email admin@faunway.com.");feedback.textContent=done;form.reset()}
+ try{const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{Accept:"application/json"},body:new URLSearchParams(payload)});const reply=await r.json().catch(()=>({}));if(!r.ok||String(reply.success)==="false")throw new Error("Your submission could not be sent. Please try again, or email admin@faunway.com.");feedback.textContent=done;form.reset()}
  catch(err){feedback.textContent=err instanceof TypeError?"We couldn’t connect. Check your connection and try again.":err.message;feedback.classList.add("error")}
  finally{delete form.dataset.sending;submit.disabled=false;submit.textContent=original}
 });
