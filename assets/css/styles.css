@@ -346,8 +346,8 @@ nav a{font-size:13px}
 .vision p,.signup p{font-size:15px}
 .footer-main,.footer-base{align-items:flex-start;flex-direction:column;gap:19px}
 .footer-nav{flex-wrap:wrap;gap:9px 19px}
-.footer-base{flex-direction:row;gap:8px}
-.footer-base>div{gap:14px}
+.footer-base{flex-direction:column;gap:12px}
+.footer-base>div{flex-wrap:wrap;gap:8px 18px}
 .footer-nav a,.footer-nav button{font-size:13px}
 dialog{padding:25px}
 .modal-title{font-size:29px}

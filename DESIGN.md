@@ -35,8 +35,8 @@ One family: **Inter** (Google Fonts, variable weight 400–800).
 
 ## Photos
 
-`assets/img/*.webp`: one per species (378×506), the hero (wide), and a provider photo. They came
-with the ChatGPT version. Before launch, confirm where they come from and that Faunway may use them.
+`assets/img/*.webp`: one per species (378×506), the hero (wide), and a provider photo. They are
+AI-generated and came with the ChatGPT version.
 
 ## Content rules
 

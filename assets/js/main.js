@@ -82,7 +82,7 @@ modal.addEventListener("close",()=>{contentNode.innerHTML="";if(location.hash===
 modal.addEventListener("click",e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal()}});
 function showForm(kind){
  const business=kind==="business";
- const intro=business?heading("For businesses","Join Faunway for Business","Tell us about your organization. We’ll use these details to contact you about provider onboarding."):heading("Contact","Contact Faunway","Send a question to the Faunway team or ask about a previous submission.");
+ const intro=business?heading("For businesses","Join Faunway for Business","Tell us about your organization. We’ll use these details to contact you about provider onboarding."):heading("Contact","Contact Faunway",`Send a question to the Faunway team, or email <a href="mailto:admin@faunway.com">admin@faunway.com</a>.`);
  const fields=business?`<label class="field">Business name<input name="company" autocomplete="organization" required maxlength="140"></label>${email}${field("category","Primary service",[...serviceGroups.map(g=>g.name),"Other pet services"])}`:`${email}${field("topic","Subject",["General question","Business inquiry","Privacy or removal request"])}<label class="field">Your message<textarea name="message" minlength="3" maxlength="2000" required></textarea></label>`;
  openModal(`${intro}<form class="modal-form" data-form="${kind}" method="post">${fields}${trap}<input type="hidden" name="kind" value="${kind}"><p class="form-note">Learn how Faunway uses your details in the <a href="privacy.html">Privacy Policy</a>.</p><button type="submit" class="btn btn-green">${business?"Register business interest":"Send message"}</button><p class="feedback" role="status"></p></form>`);
 }
@@ -138,7 +138,7 @@ document.addEventListener("submit",async e=>{
  feedback.classList.remove("error");
  // Bots fill the hidden field: thank them and send nothing.
  if(values.website_confirm){feedback.textContent=done;form.reset();return}
- if(!FORM_ENDPOINT){feedback.textContent="This form isn’t connected yet, so nothing was sent.";return}
+ if(!FORM_ENDPOINT){feedback.textContent="This form isn’t connected yet, so nothing was sent. To reach us now, email admin@faunway.com.";return}
  data.delete("website_confirm");form.dataset.sending="yes";submit.disabled=true;submit.textContent="Sending…";feedback.textContent="";
  try{const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{Accept:"application/json"},body:data});if(!r.ok)throw new Error("Your submission could not be sent. Please try again.");feedback.textContent=done;form.reset()}
  catch(err){feedback.textContent=err instanceof TypeError?"We couldn’t connect. Check your connection and try again.":err.message;feedback.classList.add("error")}
