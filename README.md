@@ -30,18 +30,22 @@ python -m http.server 8080 --bind 127.0.0.1
 ## Формы
 
 На сайте три формы: Early Access, Join Faunway for Business и Contact (открывается
-по ссылке Contact). Сейчас они никуда не отправляют данные: проверяют поля и пишут
-посетителю, что форма ещё не подключена. Чтобы подключить, впишите адрес сервиса
-форм в начале `assets/js/main.js`:
+по ссылке Contact). Заявки приходят письмом на admin@faunway.com через сервис
+FormSubmit (formsubmit.co), без аккаунта. Адрес — в начале `assets/js/main.js`:
 
 ```js
-const FORM_ENDPOINT = 'https://…';
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/admin@faunway.com';
 ```
 
-Все три формы шлют на этот адрес `POST` с `FormData` и заголовком
-`Accept: application/json`; любой ответ 2xx считается успехом. Так работают,
-например, Formspree и Basin. Какая это форма, видно по полю `kind`:
-`owner`, `business` или `contact`.
+Самая первая заявка не доставляется: FormSubmit присылает на admin@faunway.com
+письмо со ссылкой подтверждения, после клика формы работают. Если адрес сделать
+пустым, формы только проверяют поля и пишут посетителю, что ничего не отправлено.
+
+Формы шлют `POST` с JSON и заголовком `Accept: application/json`. Успех — ответ
+2xx, в котором `success` не равно `"false"`. Тема письма зависит от формы
+(`FORM_SUBJECTS`), Reply-To — email посетителя, так что на письмо можно просто
+ответить. Какая это форма, видно и по полю `kind`: `owner`, `business` или
+`contact`.
 
 Поля: Early Access — `email`; бизнес — `company`, `email`, `category`;
 Contact — `email`, `topic`, `message`. Поле `website_confirm` — ловушка для ботов:
@@ -57,7 +61,6 @@ Contact — `email`, `topic`, `message`. Поле `website_confirm` — лову
   LinkedIn и Facebook. Когда появятся свои аккаунты, заменить на ссылки на них.
 - Юрлицо и адрес — `privacy.html`, `terms.html`.
 - Штат, чьё право применяется — `terms.html`.
-- Сервисы форм и рассылки — `privacy.html`, раздел Sharing.
 - Privacy Policy и Terms of Service — проверить у юриста и снять плашку черновика.
 
 Все места помечены комментарием `<!-- TODO -->` или классом `todo` (в браузере
